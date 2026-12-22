@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohaimen Ahmed Rijvy — Computational Biochemistry</title>
+<meta name="description" content="Mohaimen Ahmed Rijvy, BSc (Honours) student in Biochemistry and Molecular Biology at Jahangirnagar University. Computational drug discovery, siRNA design, molecular dynamics.">
+<meta name="author" content="Mohaimen Ahmed Rijvy">
+<link rel="canonical" href="https://rijvy15-stack.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mohaimen Ahmed Rijvy — Computational Biochemistry">
+<meta property="og:description" content="BSc (Honours) student, Department of Biochemistry and Molecular Biology, Jahangirnagar University. Computational drug discovery, siRNA design and molecular dynamics.">
+<meta property="og:url" content="https://rijvy15-stack.github.io/">
+<meta property="og:image" content="https://rijvy15-stack.github.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04091a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2304091a'/%3E%3Ccircle cx='16' cy='9' r='3.4' fill='%23e7a54a'/%3E%3Ccircle cx='8' cy='22' r='3.4' fill='%233f74c4'/%3E%3Ccircle cx='24' cy='22' r='3.4' fill='%2357bfb2'/%3E%3Cpath d='M16 9 8 22M16 9l8 13M8 22h16' stroke='%238fb6ec' stroke-width='1.3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Public+Sans:ital,wght@0,300..700;1,400&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --abyss:#04091a; --deep:#0a1026; --panel:#101a38; --raise:#16224a;
+  --line:rgba(143,182,236,.16); --line2:rgba(143,182,236,.30);
+  --blue:#3f74c4; --sky:#8fb6ec; --pale:#cfe0f7;
+  --amber:#e7a54a; --teal:#57bfb2; --rose:#c9788e;
+  --ink:#e8edf7; --muted:#93a3c2; --dim:#6c7d9e;
+  --maxw:1440px; --gut:clamp(18px,4vw,56px);
+  --fd:"Newsreader",Georgia,serif;
+  --ft:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fm:"Spline Sans Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--abyss); color:var(--ink);
+  font-family:var(--ft); font-size:17px; line-height:1.6;
+  font-weight:380; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+img{max-width:100%; display:block}
+[hidden]{display:none!important}
+sub,sup{line-height:0}
+a{color:var(--sky); text-decoration-color:rgba(143,182,236,.4); text-underline-offset:3px}
+a:hover{text-decoration-color:var(--sky)}
+button,input,textarea{font:inherit; color:inherit}
+:focus-visible{outline:2px solid var(--amber); outline-offset:3px; border-radius:2px}
+::selection{background:rgba(231,165,74,.3)}
+h1,h2,h3,h4{font-family:var(--fd); font-weight:400; margin:0; line-height:1.05;
+  font-variation-settings:"opsz" 44}
+p{margin:0 0 1.1em}
+.wrap{max-width:var(--maxw); margin:0 auto; padding-inline:var(--gut)}
+.narrow{max-width:66ch}
+.mono{font-family:var(--fm); font-variant-numeric:tabular-nums}
+.tnum{font-variant-numeric:tabular-nums}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;z-index:200;background:var(--amber);color:#1b1205;
+  padding:10px 16px;border-radius:0 0 6px 0;font-weight:600}
+.skip:focus{left:0}
+
+/* ---------- header ---------- */
+.hdr{position:fixed;inset:0 0 auto;z-index:90;transition:background .3s,border-color .3s,backdrop-filter .3s;
+  border-bottom:1px solid transparent}
+.hdr.on{background:rgba(4,9,26,.88);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.hdr-in{max-width:var(--maxw);margin:0 auto;padding:14px var(--gut);display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand svg{width:26px;height:26px;flex:none}
+.brand b{font-family:var(--fd);font-weight:500;font-size:19px;letter-spacing:.01em}
+.brand span{font-family:var(--fm);font-size:11px;color:var(--dim);display:block;line-height:1.2;letter-spacing:.04em}
+.nav{display:flex;gap:4px}
+.nav a{font-size:14.5px;color:var(--muted);text-decoration:none;padding:7px 11px;border-radius:5px;transition:color .2s,background .2s}
+.nav a:hover,.nav a.cur{color:var(--ink);background:rgba(143,182,236,.09)}
+.burger{display:none;width:42px;height:38px;background:none;border:1px solid var(--line2);border-radius:6px;
+  align-items:center;justify-content:center;cursor:pointer;padding:0}
+.burger i{display:block;width:17px;height:1.5px;background:var(--ink);position:relative;transition:transform .25s,background .2s}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:17px;height:1.5px;background:var(--ink);transition:transform .25s}
+.burger i::before{top:-5.5px}.burger i::after{top:5.5px}
+.burger.x i{background:transparent}
+.burger.x i::before{transform:translateY(5.5px) rotate(45deg)}
+.burger.x i::after{transform:translateY(-5.5px) rotate(-45deg)}
+.sheet{position:fixed;inset:0;z-index:89;background:var(--deep);display:none;flex-direction:column;
+  justify-content:center;gap:4px;padding:80px var(--gut) 40px}
+.sheet.open{display:flex}
+.sheet a{font-family:var(--fd);font-size:clamp(26px,7vw,40px);color:var(--ink);text-decoration:none;padding:7px 0;
+  border-bottom:1px solid var(--line)}
+.sheet a:last-of-type{border-bottom:0}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:7px;
+  font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid transparent;
+  transition:background .2s,border-color .2s,color .2s;white-space:nowrap}
+.btn-a{background:var(--amber);color:#1c1204;border-color:var(--amber)}
+.btn-a:hover{background:#f2b45f;border-color:#f2b45f}
+.btn-b{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn-b:hover{border-color:var(--sky);background:rgba(143,182,236,.07)}
+.btn svg{width:16px;height:16px;flex:none}
+
+/* ---------- section scaffold ---------- */
+section{position:relative}
+.sec{padding:clamp(72px,9vw,128px) 0}
+.sec-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,52px);
+  padding-bottom:16px;border-bottom:1px solid var(--line)}
+.sec-head h2{font-size:clamp(30px,4.6vw,52px);font-variation-settings:"opsz" 56;letter-spacing:-.012em}
+.sec-head .meta{font-family:var(--fm);font-size:12px;color:var(--dim);margin-left:auto;letter-spacing:.05em}
+.lede{font-size:clamp(17px,1.4vw,19.5px);color:var(--muted);max-width:68ch}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(104px,13vw,150px) 0 0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:-18%;width:min(1100px,120vw);aspect-ratio:1;
+  transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(circle,rgba(63,116,196,.22),rgba(63,116,196,.06) 42%,transparent 66%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:clamp(28px,4vw,64px);
+  align-items:center;position:relative}
+.kick{display:inline-flex;align-items:center;gap:9px;font-family:var(--fm);font-size:11.5px;letter-spacing:.07em;
+  color:var(--sky);border:1px solid var(--line2);border-radius:100px;padding:6px 14px;margin-bottom:22px}
+.kick b{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px rgba(87,191,178,.18)}
+h1.name{font-size:clamp(46px,8.4vw,104px);line-height:.92;letter-spacing:-.028em;font-weight:400;
+  font-variation-settings:"opsz" 72;margin:0 0 26px}
+h1.name em{font-style:italic;font-weight:300;color:var(--sky)}
+.ident{border-left:2px solid var(--blue);padding-left:18px;margin-bottom:24px;max-width:58ch}
+.ident .r1{font-size:clamp(18px,1.9vw,23px);color:var(--pale);font-family:var(--fd);
+  font-variation-settings:"opsz" 30}
+.ident .aff{font-size:15.5px;color:var(--muted);margin-top:7px;line-height:1.5}
+.ident .corr{font-size:15px;color:var(--muted);margin-top:5px}
+.ident .corr a{color:var(--sky)}
+.ident sup,h1.name sup{font-size:.48em;color:var(--sky);font-weight:500;
+  font-family:var(--ft);vertical-align:super}
+.hero-p{font-size:17.5px;color:var(--muted);max-width:52ch;margin-bottom:26px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-family:var(--fm);font-size:11.5px;letter-spacing:.04em;color:var(--muted);
+  border:1px solid var(--line);border-radius:5px;padding:5px 10px;background:rgba(16,26,56,.6)}
+.chip.live{color:var(--teal);border-color:rgba(87,191,178,.35)}
+.chip.pub{color:var(--amber);border-color:rgba(231,165,74,.35)}
+
+.port{position:relative;justify-self:center;width:min(100%,430px);aspect-ratio:1}
+.port .disc{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 50% 38%,#1b3a73,#0c1a3c 62%,#081127);
+  box-shadow:inset 0 0 0 1px rgba(143,182,236,.22),0 30px 80px -30px rgba(0,0,0,.9)}
+.port .orb{position:absolute;inset:-5%;border-radius:50%;border:1px dashed rgba(143,182,236,.3);
+  animation:spin 46s linear infinite}
+.port .orb2{position:absolute;inset:4%;border-radius:50%;border:1px solid rgba(231,165,74,.18);
+  animation:spin 70s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.port canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.port img{position:absolute;left:50%;bottom:-2%;width:92%;height:auto;transform:translateX(-50%);
+  filter:drop-shadow(0 22px 34px rgba(0,0,0,.65))}
+
+/* ---------- figure frame (journal plate) ---------- */
+.plate{background:linear-gradient(180deg,var(--deep),#070d20);border:1px solid var(--line);
+  border-radius:2px;overflow:hidden}
+.plate-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;
+  border-bottom:1px solid var(--line);background:rgba(22,34,74,.42)}
+.plate-top .fig{font-family:var(--fm);font-size:11.5px;letter-spacing:.09em;color:var(--amber)}
+.plate-top h3{font-size:19px;font-variation-settings:"opsz" 24;font-weight:400}
+.plate-body{padding:clamp(14px,2vw,22px)}
+.cap{font-size:13.5px;color:var(--dim);line-height:1.55;padding:0 18px 16px;max-width:92ch}
+.cap b{color:var(--muted);font-weight:600}
+
+/* ---------- bench (fig 1) ---------- */
+.bench{margin-top:clamp(42px,5.5vw,76px)}
+.bench-grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:clamp(16px,2vw,24px)}
+.scatter{position:relative;aspect-ratio:16/8.4;min-height:260px;border-radius:2px;overflow:hidden;
+  background:#060c1e;border:1px solid var(--line);touch-action:none;cursor:ew-resize}
+.scatter canvas{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:flex;flex-direction:column;gap:14px}
+.ctrl-box{background:rgba(16,26,56,.55);border:1px solid var(--line);border-radius:2px;padding:14px}
+.ctrl-box>h4{font-family:var(--fm);font-size:11px;letter-spacing:.09em;color:var(--dim);
+  font-weight:500;margin:0 0 10px}
+.slab{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--muted);margin-bottom:7px}
+.slab b{font-family:var(--fm);color:var(--pale);font-size:14px;font-weight:500}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--raise);border-radius:3px}
+input[type=range]::-moz-range-track{height:3px;background:var(--raise);border-radius:3px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+  background:var(--amber);margin-top:-6.5px;border:0;box-shadow:0 0 0 4px rgba(231,165,74,.18)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--amber);border:0}
+.togs{display:flex;flex-direction:column;gap:8px}
+.tog{display:flex;align-items:center;gap:10px;background:none;border:1px solid var(--line);
+  border-radius:7px;padding:9px 11px;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.tog:hover{border-color:var(--line2)}
+.tog[aria-pressed=true]{border-color:rgba(231,165,74,.45);background:rgba(231,165,74,.08)}
+.tog .box{width:15px;height:15px;border-radius:4px;border:1.5px solid var(--line2);flex:none;position:relative}
+.tog[aria-pressed=true] .box{background:var(--amber);border-color:var(--amber)}
+.tog[aria-pressed=true] .box::after{content:"";position:absolute;left:4.3px;top:1.4px;width:4px;height:8px;
+  border:solid #1c1204;border-width:0 2px 2px 0;transform:rotate(43deg)}
+.tog span{font-size:13.5px;color:var(--ink)}
+.tog small{display:block;font-size:11.5px;color:var(--dim);line-height:1.35}
+.funnel{display:flex;flex-direction:column;gap:2px}
+.fstep{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:8px 0;
+  border-bottom:1px dashed var(--line)}
+.fstep:last-child{border-bottom:0}
+.fstep .lbl{font-size:13px;color:var(--muted)}
+.fstep .num{font-family:var(--fm);font-size:17px;color:var(--pale);font-variant-numeric:tabular-nums}
+.fstep.hit .num{color:var(--amber)}
+.fstep.hit .lbl{color:var(--amber)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--fm);font-size:11px;color:var(--dim);
+  padding:12px 18px 0}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.hitcards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.hitcard{border:1px solid rgba(231,165,74,.3);background:rgba(231,165,74,.06);border-radius:2px;padding:11px 13px}
+.hitcard .cid{font-family:var(--fm);font-size:12.5px;color:var(--amber)}
+.hitcard .sc{font-family:var(--fm);font-size:21px;color:var(--pale);margin-top:3px}
+.hitcard .u{font-size:11.5px;color:var(--dim)}
+
+/* ---------- counters ---------- */
+.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,26px);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(24px,3vw,36px) 0}
+.count .n{font-family:var(--fd);font-size:clamp(34px,4.6vw,56px);line-height:1;color:var(--pale);
+  font-variation-settings:"opsz" 60;font-variant-numeric:tabular-nums}
+.count .n i{font-style:normal;font-size:.52em;color:var(--sky)}
+.count .l{font-size:13.5px;color:var(--muted);margin-top:9px;line-height:1.4}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,4vw,66px)}
+.statement{font-family:var(--fd);font-size:clamp(23px,2.7vw,34px);line-height:1.3;color:var(--ink);
+  font-variation-settings:"opsz" 40;font-weight:300;margin-bottom:26px}
+.statement mark{background:linear-gradient(transparent 58%,rgba(63,116,196,.38) 58%);color:inherit}
+.keywords{border-top:1px solid var(--line2);border-bottom:1px solid var(--line);
+  padding:20px 0;position:sticky;top:96px}
+.keywords h3{font-family:var(--fm);font-size:11px;letter-spacing:.11em;color:var(--dim);
+  font-weight:500;margin-bottom:14px}
+.keywords p{font-family:var(--fd);font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--pale);
+  font-variation-settings:"opsz" 24;margin:0}
+.keywords p b{color:var(--sky);font-weight:400}
+.keywords .sep{color:var(--blue)}
+
+/* ---------- papers ---------- */
+.papers{display:flex;flex-direction:column;gap:clamp(18px,2.4vw,30px)}
+.paper{border:1px solid var(--line);border-radius:2px;overflow:hidden;background:var(--deep)}
+.paper-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr)}
+.paper-fig{background:#060c1e;border-right:1px solid var(--line);position:relative;min-height:230px}
+.paper-fig canvas{width:100%;height:100%;display:block}
+.paper-body{padding:clamp(18px,2.2vw,28px)}
+.pchips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pchip{font-family:var(--fm);font-size:11px;letter-spacing:.05em;padding:4px 9px;border-radius:4px;
+  border:1px solid var(--line);color:var(--muted)}
+.pchip.ok{color:var(--teal);border-color:rgba(87,191,178,.4);background:rgba(87,191,178,.08)}
+.pchip.rev{color:var(--amber);border-color:rgba(231,165,74,.4);background:rgba(231,165,74,.08)}
+.paper h3{font-size:clamp(20px,2.1vw,27px);line-height:1.22;font-variation-settings:"opsz" 32;margin-bottom:12px}
+.authors{font-size:14px;color:var(--muted);margin-bottom:14px;line-height:1.55}
+.authors u{color:var(--pale);text-decoration:none;border-bottom:1.5px solid var(--amber);padding-bottom:1px}
+.paper p.sum{font-size:15.5px;color:var(--muted);max-width:70ch}
+.keynums{display:flex;gap:clamp(16px,2.4vw,34px);flex-wrap:wrap;margin:16px 0;
+  padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kn b{display:block;font-family:var(--fm);font-size:19px;color:var(--pale);line-height:1.2}
+.kn span{font-size:12px;color:var(--dim)}
+.plinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+details.more{margin-top:12px}
+details.more summary{cursor:pointer;font-size:14px;color:var(--sky);list-style:none;display:inline-flex;align-items:center;gap:7px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"+";font-family:var(--fm);font-size:15px}
+details.more[open] summary::before{content:"–"}
+details.more ul{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
+details.more li{margin-bottom:7px}
+
+/* ---------- siRNA bench (fig 2) ---------- */
+.si-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(16px,2vw,24px)}
+.si-stack{display:flex;flex-direction:column;gap:12px}
+.trkhead{display:flex;justify-content:space-between;gap:12px;font-family:var(--fm);font-size:10.5px;
+  letter-spacing:.05em;color:var(--dim);text-transform:uppercase;margin-bottom:-4px}
+.track{position:relative;height:126px;border-radius:2px;background:#060c1e;border:1px solid var(--line);
+  overflow:hidden;touch-action:none;cursor:ew-resize}
+.track canvas{position:absolute;inset:0;width:100%;height:100%}
+.duplex{background:#060c1e;border:1px solid var(--line);border-radius:2px;padding:14px;overflow-x:auto}
+.drow{display:flex;align-items:center;gap:10px;margin-bottom:7px;white-space:nowrap}
+.drow:last-child{margin-bottom:0}
+.dtag{font-family:var(--fm);font-size:10.5px;color:var(--dim);width:92px;flex:none;letter-spacing:.03em}
+.bases{font-family:var(--fm);font-size:clamp(11px,1.15vw,14px);letter-spacing:.14em;display:flex}
+.bases span{width:1.52ch;text-align:center}
+.b-A{color:#e7a54a}.b-U{color:#c9788e}.b-G{color:#57bfb2}.b-C{color:#8fb6ec}.b-T{color:#c9788e}
+.bases.dim span{color:var(--dim)}
+.pairs{color:var(--dim)}
+.rules{display:flex;flex-direction:column;gap:7px}
+.rule{display:grid;grid-template-columns:18px 1fr auto;align-items:center;gap:9px;
+  font-size:13px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.rule:last-child{border-bottom:0}
+.rule .st{width:16px;height:16px;border-radius:50%;flex:none;display:grid;place-items:center;
+  font-family:var(--fm);font-size:10px;font-weight:600}
+.rule.pass .st{background:rgba(87,191,178,.18);color:var(--teal);box-shadow:inset 0 0 0 1px rgba(87,191,178,.45)}
+.rule.fail .st{background:rgba(201,120,142,.15);color:var(--rose);box-shadow:inset 0 0 0 1px rgba(201,120,142,.45)}
+.rule .nm{color:var(--muted)}
+.rule .vl{font-family:var(--fm);font-size:12.5px;color:var(--pale)}
+.verdict{border-radius:2px;padding:14px;border:1px solid var(--line);background:rgba(16,26,56,.55)}
+.verdict .vhead{font-family:var(--fm);font-size:11px;letter-spacing:.09em;color:var(--dim);margin-bottom:8px}
+.verdict .vbig{font-family:var(--fd);font-size:26px;font-variation-settings:"opsz" 32;line-height:1.1}
+.verdict.ok .vbig{color:var(--teal)}
+.verdict.no .vbig{color:var(--rose)}
+.verdict p{font-size:13px;color:var(--muted);margin:7px 0 0;line-height:1.5}
+.picks{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pick{font-family:var(--fm);font-size:12px;padding:6px 11px;border-radius:6px;cursor:pointer;
+  border:1px solid var(--line);background:none;color:var(--muted);transition:border-color .2s,color .2s,background .2s}
+.pick:hover{border-color:var(--line2);color:var(--ink)}
+.pick.on{border-color:var(--teal);color:var(--teal);background:rgba(87,191,178,.1)}
+.agocard{margin-top:12px;border:1px solid rgba(87,191,178,.28);background:rgba(87,191,178,.06);
+  border-radius:2px;padding:11px 13px;font-size:13px;color:var(--muted)}
+.agocard b{font-family:var(--fm);color:var(--teal);font-size:17px;display:block}
+
+/* ---------- ongoing ---------- */
+.ong{border-top:1px solid var(--line)}
+.ocard{display:grid;grid-template-columns:clamp(220px,24vw,300px) minmax(0,1fr);
+  gap:clamp(20px,3vw,46px);padding:clamp(22px,2.8vw,36px) 0;border-bottom:1px solid var(--line)}
+.ocard .ofig{background:#060c1e;border:1px solid var(--line);aspect-ratio:16/10;align-self:start}
+.ocard .ofig canvas{width:100%;height:100%;display:block}
+.ocard .obody{display:flex;flex-direction:column;max-width:72ch}
+.otag{font-family:var(--fm);font-size:10.5px;letter-spacing:.07em;color:var(--teal);margin-bottom:9px}
+.otag.amb{color:var(--amber)}
+.ocard h3{font-size:clamp(20px,2vw,25px);line-height:1.22;font-variation-settings:"opsz" 28;
+  margin-bottom:10px}
+.ocard p{font-size:15.5px;color:var(--muted);margin:0 0 14px;line-height:1.55}
+.ometh{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.ometh span{font-family:var(--fm);font-size:10.5px;color:var(--dim);border:1px solid var(--line);
+  border-radius:4px;padding:3px 7px}
+
+/* ---------- toolkit ---------- */
+.pipe{border-top:1px solid var(--line)}
+.stage{display:grid;grid-template-columns:clamp(190px,22vw,280px) minmax(0,1fr);
+  gap:clamp(18px,3vw,46px);padding:clamp(20px,2.4vw,30px) 0;border-bottom:1px solid var(--line);
+  align-items:start}
+.stage .sh{display:flex;gap:14px;align-items:baseline}
+.stage .sn{font-family:var(--fm);font-size:13px;color:var(--blue);flex:none}
+.stage h4{font-size:clamp(19px,1.9vw,23px);font-variation-settings:"opsz" 26}
+.stage p{font-size:15.5px;color:var(--muted);margin:0;line-height:1.6;max-width:74ch}
+.stage p b{color:var(--ink);font-weight:600}
+
+/* ---------- education ---------- */
+.edu-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,2.4vw,30px)}
+.degree{border:1px solid var(--line);border-radius:2px;padding:clamp(20px,2.6vw,32px);
+  background:linear-gradient(145deg,#111f44,#0a1026)}
+.degree .gpa{font-family:var(--fd);font-size:clamp(60px,9vw,118px);line-height:.9;
+  font-variation-settings:"opsz" 72;color:transparent;-webkit-text-stroke:1.4px var(--sky);
+  letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.degree .gl{font-family:var(--fm);font-size:12px;color:var(--dim);margin-bottom:22px;letter-spacing:.05em}
+.degree h3{font-size:clamp(20px,2vw,25px);font-variation-settings:"opsz" 28;margin-bottom:6px}
+.degree .inst{color:var(--muted);font-size:15px;margin-bottom:18px}
+.sems{display:flex;align-items:flex-end;gap:10px;height:96px;margin:18px 0 10px;
+  padding-top:6px;border-bottom:1px solid var(--line)}
+.sem{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.sem .bar{width:100%;border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--blue),#1d3e7c);
+  position:relative;transition:height .9s cubic-bezier(.2,.8,.3,1)}
+.sem.top .bar{background:linear-gradient(180deg,var(--amber),#9a6a1c)}
+.sem .v{font-family:var(--fm);font-size:12px;color:var(--pale)}
+.semlabs{display:flex;gap:10px}
+.semlabs span{flex:1;text-align:center;font-family:var(--fm);font-size:10.5px;color:var(--dim)}
+.schools{display:flex;flex-direction:column;gap:12px}
+.school{border:1px solid var(--line);border-radius:2px;padding:16px 18px;background:rgba(16,26,56,.4);
+  display:flex;justify-content:space-between;align-items:center;gap:14px}
+.school h4{font-size:16px;font-variation-settings:"opsz" 20}
+.school .sub{font-size:13.5px;color:var(--muted);margin-top:3px}
+.school .g{font-family:var(--fm);font-size:20px;color:var(--amber);flex:none}
+.honour{border:1px solid rgba(231,165,74,.3);background:rgba(231,165,74,.06);border-radius:2px;
+  padding:16px 18px}
+.honour h4{font-size:16px;color:var(--amber);font-variation-settings:"opsz" 20;margin-bottom:5px}
+.honour p{font-size:13.5px;color:var(--muted);margin:0}
+
+/* ---------- leadership ---------- */
+.lead{border:1px solid var(--line);border-radius:2px;padding:clamp(18px,2.4vw,28px);
+  background:rgba(16,26,56,.4);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.lead h3{font-size:clamp(19px,2vw,24px);font-variation-settings:"opsz" 28;margin-bottom:6px}
+.lead .org{color:var(--muted);font-size:15px}
+.now{display:inline-flex;align-items:center;gap:8px;font-family:var(--fm);font-size:11.5px;color:var(--teal);
+  border:1px solid rgba(87,191,178,.35);border-radius:100px;padding:6px 13px}
+.now i{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(87,191,178,.5)}50%{box-shadow:0 0 0 6px rgba(87,191,178,0)}}
+
+/* ---------- contact ---------- */
+.contact{background:linear-gradient(160deg,#102044,#06101f 70%);border-top:1px solid var(--line);
+  padding:clamp(66px,8vw,110px) 0 clamp(40px,5vw,60px);position:relative;overflow:hidden}
+.contact canvas.bgc{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.contact .wrap{position:relative}
+.mail{font-family:var(--fd);font-size:clamp(26px,5.4vw,66px);color:var(--pale);text-decoration:none;
+  letter-spacing:-.02em;line-height:1.05;display:inline-block;margin:14px 0 26px;
+  font-variation-settings:"opsz" 72;word-break:break-word}
+.mail:hover{color:var(--amber)}
+.clinks{display:flex;gap:11px;flex-wrap:wrap;margin-bottom:34px}
+.foot{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+.foot .mono{font-size:11.5px}
+
+.rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:60;display:flex;
+  flex-direction:column;gap:11px}
+.rail a{width:8px;height:8px;border-radius:50%;background:var(--raise);transition:background .25s,transform .25s;
+  position:relative}
+.rail a.cur{background:var(--amber);transform:scale(1.35)}
+.rail a::after{content:attr(data-t);position:absolute;right:17px;top:50%;transform:translateY(-50%);
+  font-family:var(--fm);font-size:10.5px;color:var(--muted);white-space:nowrap;opacity:0;
+  transition:opacity .2s;pointer-events:none;background:var(--deep);padding:3px 7px;border-radius:4px;
+  border:1px solid var(--line)}
+.rail a:hover::after{opacity:1}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .rail{display:none}
+  .bench-grid,.si-grid{grid-template-columns:1fr}
+  .ctrl{flex-direction:row;flex-wrap:wrap}
+  .ctrl-box{flex:1 1 230px}
+  .ctrl.ctrl-col{flex-direction:column;flex-wrap:nowrap}
+  .ctrl.ctrl-col>*{flex:0 0 auto}
+}
+@media (max-width:1000px){
+  .nav{display:none}
+  .burger{display:flex}
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .port{order:-1;width:min(76%,330px)}
+  .about-grid,.edu-grid{grid-template-columns:1fr}
+  .keywords{position:static;top:auto}
+  .paper-grid{grid-template-columns:1fr}
+  .paper-fig{border-right:0;border-bottom:1px solid var(--line);aspect-ratio:16/8;min-height:0}
+  .counts{grid-template-columns:1fr 1fr;gap:26px 18px}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .ocard,.stage{grid-template-columns:1fr;gap:16px}
+  .ocard .ofig{max-width:420px}
+  .pipe{grid-template-columns:1fr}
+  .hitcards{grid-template-columns:1fr}
+  .lead{grid-template-columns:1fr}
+  .scatter{aspect-ratio:4/3.6}
+  .dtag{width:70px;font-size:9.5px}
+  .sec-head .meta{margin-left:0;width:100%}
+  .ctrl-box{flex:1 1 100%}
+}
+@media (max-width:420px){
+  .counts{grid-template-columns:1fr 1fr;gap:20px 12px}
+  .school{flex-direction:row}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 9 8 22M16 9l8 13M8 22h16" stroke="#8fb6ec" stroke-width="1.4" fill="none"/>
+        <circle cx="16" cy="9" r="3.6" fill="#e7a54a"/><circle cx="8" cy="22" r="3.6" fill="#3f74c4"/>
+        <circle cx="24" cy="22" r="3.6" fill="#57bfb2"/>
+      </svg>
+      <span style="display:block"><b>Mohaimen Ahmed Rijvy</b><span>Computational biochemistry</span></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">Abstract</a><a href="#research">Papers</a><a href="#bench">siRNA bench</a>
+      <a href="#ongoing">In progress</a><a href="#toolkit">Methods</a><a href="#education">Training</a>
+      <a href="#contact">Correspondence</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><i></i></button>
+  </div>
+</header>
+<div class="sheet" id="sheet">
+  <a href="#about">Abstract</a><a href="#research">Papers</a><a href="#bench">siRNA bench</a>
+  <a href="#ongoing">In progress</a><a href="#toolkit">Methods</a><a href="#education">Training</a>
+  <a href="#contact">Correspondence</a>
+</div>
+
+<nav class="rail" id="rail" aria-label="Page position">
+  <a href="#top" data-t="Top" class="cur"></a><a href="#about" data-t="Abstract"></a>
+  <a href="#research" data-t="Papers"></a><a href="#bench" data-t="siRNA bench"></a>
+  <a href="#ongoing" data-t="In progress"></a><a href="#toolkit" data-t="Methods"></a>
+  <a href="#education" data-t="Training"></a><a href="#contact" data-t="Correspondence"></a>
+</nav>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="kick"><b></b>Savar, Dhaka &nbsp;·&nbsp; Third year</span>
+        <h1 class="name">Mohaimen<br>Ahmed <em>Rijvy</em><sup>1,&#42;</sup></h1>
+        <div class="ident">
+          <div class="r1">BSc (Honours) student, third year</div>
+          <div class="aff"><sup>1</sup>Department of Biochemistry and Molecular Biology,
+            Jahangirnagar University, Savar, Dhaka&#8209;1342, Bangladesh</div>
+          <div class="corr"><sup>&#42;</sup>Correspondence:
+            <a href="mailto:rijvy15@gmail.com">rijvy15@gmail.com</a></div>
+        </div>
+        <p class="hero-p">I look for molecules before anyone touches a pipette — screening natural-product
+        libraries against disease targets, designing siRNAs against viral and cancer transcripts, and
+        testing both under molecular dynamics.</p>
+        <div class="hero-btns">
+          <a class="btn btn-a" href="#research">Read the papers
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-b" href="mailto:rijvy15@gmail.com">Email me</a>
+          <a class="btn btn-b" id="cvbtn" href="cv.pdf" hidden>Download CV</a>
+        </div>
+        <div class="hero-chips">
+          <span class="chip pub">1 paper in Scientific Reports</span>
+          <span class="chip">1 manuscript under review</span>
+          <span class="chip live">3 projects running</span>
+        </div>
+      </div>
+      <div class="port">
+        <div class="disc"></div><canvas id="orbc" aria-hidden="true"></canvas>
+        <div class="orb"></div><div class="orb2"></div>
+        <img src="portrait.webp" alt="Portrait of Mohaimen Ahmed Rijvy" width="1100" height="1100" fetchpriority="high">
+      </div>
+    </div>
+
+    <!-- FIGURE 1 -->
+    <div class="bench plate reveal" id="fig1">
+      <div class="plate-top">
+        <span class="fig">FIGURE 1</span>
+        <h3>Virtual screening bench &mdash; 13,381 fungal natural products against the histamine H<sub>1</sub> receptor</h3>
+      </div>
+      <div class="plate-body">
+        <div class="bench-grid">
+          <div class="scatter" id="scat" role="slider" tabindex="0"
+               aria-label="Docking score cut-off" aria-valuemin="-14.5" aria-valuemax="-5" aria-valuenow="-9.071"
+               aria-valuetext="minus 9.071 kilocalories per mole">
+            <canvas id="scatc"></canvas>
+          </div>
+          <div class="ctrl">
+            <div class="ctrl-box">
+              <h4>DOCKING CUT-OFF</h4>
+              <div class="slab"><span>Glide score ≤</span><b id="thrv">−9.071</b></div>
+              <input type="range" id="thr" min="-14.5" max="-5" step="0.001" value="-9.071"
+                     aria-label="Docking score cut-off in kcal per mol">
+              <p style="font-size:12.5px;color:var(--dim);margin:6px 0 0;line-height:1.45">
+                Drag across the plot or use the slider. The dashed line sits at acrivastine, the
+                reference antihistamine, at −9.071&nbsp;kcal/mol.</p>
+            </div>
+            <div class="ctrl-box">
+              <h4>DOWNSTREAM FILTERS</h4>
+              <div class="togs">
+                <button class="tog" id="t1" aria-pressed="false"><span class="box"></span>
+                  <span>ADMET &amp; drug-likeness<small>Absorption, toxicity, Lipinski</small></span></button>
+                <button class="tog" id="t2" aria-pressed="false"><span class="box"></span>
+                  <span>PASS &amp; DFT<small>Predicted activity, HOMO–LUMO</small></span></button>
+                <button class="tog" id="t3" aria-pressed="false"><span class="box"></span>
+                  <span>100&nbsp;ns MD &amp; MM/GBSA<small>Complex stability, binding free energy</small></span></button>
+              </div>
+            </div>
+            <div class="ctrl-box">
+              <h4>WHAT SURVIVES</h4>
+              <div class="funnel">
+                <div class="fstep"><span class="lbl">NPAtlas library</span><span class="num">13,381</span></div>
+                <div class="fstep"><span class="lbl">Past docking cut-off</span><span class="num" id="n1">—</span></div>
+                <div class="fstep"><span class="lbl">Drug-like</span><span class="num" id="n2">—</span></div>
+                <div class="fstep"><span class="lbl">Active &amp; electronically stable</span><span class="num" id="n3">—</span></div>
+                <div class="fstep hit"><span class="lbl">Prioritised</span><span class="num" id="n4">—</span></div>
+              </div>
+              <div class="hitcards" id="hitcards" hidden>
+                <div class="hitcard"><div class="cid">CID 145,976,597</div><div class="sc">−13.997</div><div class="u">kcal/mol</div></div>
+                <div class="hitcard"><div class="cid">CID 145,975,830</div><div class="sc">−13.654</div><div class="u">kcal/mol · prioritised</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="legend">
+          <span><i style="background:#3f74c4"></i>candidate in play</span>
+          <span><i style="background:#33436e"></i>filtered out</span>
+          <span><i style="background:#e7a54a"></i>prioritised hit</span>
+          <span><i style="background:#c9788e"></i>reference ligand</span>
+        </div>
+      </div>
+      <p class="cap"><b>Figure 1.</b> Interactive reconstruction of the screening funnel reported in
+      <i>Scientific Reports</i> (2026). The library size, the reference ligand and its score, and the two
+      prioritised compounds with their docking scores are taken from the paper. Individual library points
+      are modelled so the page runs offline; the published values are the ones labelled.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about" style="padding-top:clamp(56px,7vw,92px)">
+  <div class="wrap">
+    <div class="counts reveal">
+      <div class="count"><div class="n" data-c="3.97" data-dp="2">0.00</div><div class="l">Average GPA across four completed semesters, out of 4.00</div></div>
+      <div class="count"><div class="n"><span data-c="3">0</span><i>×</i></div><div class="l">Ranked first in the department, three consecutive semesters</div></div>
+      <div class="count"><div class="n" data-c="13381" data-sep="1">0</div><div class="l">Natural products screened in the published study</div></div>
+      <div class="count"><div class="n" data-c="5">0</div><div class="l">Computational projects, published, under review or running</div></div>
+    </div>
+
+    <div class="sec-head reveal" style="margin-top:clamp(42px,5.5vw,76px)">
+      <h2>Abstract</h2><span class="meta">WHAT THE WORK IS</span>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p class="statement">A good target and a good molecule are both <mark>found by elimination</mark>
+        — thousands of candidates in, a handful out, each one discarded for a reason you can write down.</p>
+        <p class="lede">I am in the third year of a BSc (Honours) in Biochemistry and Molecular Biology at
+        Jahangirnagar University. My work is entirely computational: I take a disease target, build a
+        screening or design pipeline around it, and run every candidate through the same ladder of
+        tests — binding, drug-likeness, electronic structure, and then simulation.</p>
+        <p class="lede">So far that has meant 13,381 fungal natural products narrowed to two candidate
+        ligands for the histamine H<sub>1</sub> receptor, published in <i>Scientific Reports</i> as
+        co-first author, and a set of siRNAs designed against the measles virus hemagglutinin gene,
+        now under review. Three more projects are running: Merkel cell polyomavirus, triple-negative
+        breast cancer, and tuberculosis.</p>
+        <p class="lede">All of it is prediction. The point of the work is to narrow a field of
+        thousands far enough that the bench experiments worth doing become obvious.</p>
+      </div>
+      <div>
+        <div class="keywords">
+          <h3>KEYWORDS</h3>
+          <p>Structure-based virtual screening <span class="sep">·</span> RNA interference
+          <span class="sep">·</span> siRNA design <span class="sep">·</span> molecular docking
+          <span class="sep">·</span> molecular dynamics <span class="sep">·</span> MM/GBSA
+          <span class="sep">·</span> density functional theory <span class="sep">·</span>
+          antiviral and anticancer targets</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="research">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Papers</h2>
+      <span class="meta">ONE PUBLISHED, ONE UNDER REVIEW</span>
+    </div>
+    <div class="papers">
+
+      <article class="paper reveal">
+        <div class="paper-grid">
+          <div class="paper-fig"><canvas id="figH1" aria-label="Diagram of a ligand bound in the H1 receptor pocket with a binding-energy trace"></canvas></div>
+          <div class="paper-body">
+            <div class="pchips">
+              <span class="pchip ok">Published · 26 Oct 2026</span>
+              <span class="pchip">Scientific Reports</span>
+              <span class="pchip">Open access</span>
+              <span class="pchip">Co-first author</span>
+            </div>
+            <h3>Computational prioritization of fungal-derived H<sub>1</sub> receptor ligand candidates
+              for allergy-related research</h3>
+            <p class="authors">Rahman M, <u>Rijvy MA</u>, Biswas MMA, et&nbsp;al. &nbsp;·&nbsp;
+              <i>Scientific Reports</i>, 2026. &nbsp;The first two authors contributed equally.</p>
+            <p class="sum">Activation of the histamine H<sub>1</sub> receptor drives bronchoconstriction,
+            vasodilation and itch in allergic disease. We screened the Natural Products Atlas — 13,381
+            fungal metabolites — against H<sub>1</sub>R, using acrivastine as the reference antihistamine,
+            and carried the survivors through drug-likeness, predicted activity, electronic-structure
+            and simulation checks.</p>
+            <div class="keynums">
+              <div class="kn"><b>13,381</b><span>compounds screened</span></div>
+              <div class="kn"><b>−13.997</b><span>best docking score, kcal/mol</span></div>
+              <div class="kn"><b>−9.071</b><span>acrivastine reference</span></div>
+              <div class="kn"><b>100 ns</b><span>MD per complex</span></div>
+            </div>
+            <details class="more"><summary>What I did on this paper</summary>
+              <ul>
+                <li>Screened the 13,381-compound fungal library to prioritise candidate H<sub>1</sub>R ligands.</li>
+                <li>Contributed to the integrated evaluation: molecular modelling, ADMET and toxicity
+                  profiling, structure–activity analysis and electronic-structure calculations.</li>
+                <li>Evaluated candidate–receptor complexes by molecular dynamics and MM/GBSA
+                  binding-energy analysis, with dynamic cross-correlation of the trajectories.</li>
+              </ul></details>
+            <div class="plinks">
+              <a class="btn btn-b" href="https://doi.org/10.1038/s41598-026-75139-2" target="_blank" rel="noopener">Read the paper
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+              <span class="pchip mono" style="align-self:center">DOI 10.1038/s41598-026-75139-2</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="paper reveal">
+        <div class="paper-grid">
+          <div class="paper-fig"><canvas id="figMV" aria-label="Diagram of an siRNA guide strand loaded into Argonaute-2 with a conservation track"></canvas></div>
+          <div class="paper-body">
+            <div class="pchips">
+              <span class="pchip rev">Under review</span>
+              <span class="pchip">Preprint · 11 Aug 2026</span>
+              <span class="pchip">Research Square</span>
+            </div>
+            <h3>Integrated computational design and molecular dynamics evaluation of siRNAs
+              targeting the hemagglutinin gene of measles virus</h3>
+            <p class="authors"><u>Rijvy MA</u>, Saikat MTR, Tabassum M, et&nbsp;al. &nbsp;·&nbsp; Preprint, 2026.</p>
+            <p class="sum">Measles remains a leading vaccine-preventable killer of children. We aligned 96
+            complete hemagglutinin gene sequences to find regions conserved across circulating strains,
+            designed siRNA candidates against them, and filtered the set on thermodynamics and
+            human off-target risk before modelling the survivors on human Argonaute-2.</p>
+            <div class="keynums">
+              <div class="kn"><b>96</b><span>H gene sequences aligned</span></div>
+              <div class="kn"><b>11</b><span>siRNA candidates designed</span></div>
+              <div class="kn"><b>3</b><span>carried to simulation</span></div>
+              <div class="kn"><b>−383.07</b><span>best hAgo2 docking score</span></div>
+            </div>
+            <details class="more"><summary>How the candidates were chosen</summary>
+              <ul>
+                <li>Analysed sequence conservation across 96 complete measles hemagglutinin gene
+                  sequences to identify conserved target regions.</li>
+                <li>Designed and filtered siRNA candidates on sequence-based design criteria,
+                  thermodynamic assessment and human-transcript off-target screening.</li>
+                <li>Modelled candidate interactions with human Argonaute&nbsp;2 and evaluated the selected
+                  complexes by molecular docking and molecular dynamics simulation.</li>
+              </ul></details>
+            <div class="plinks">
+              <a class="btn btn-b" href="https://doi.org/10.21203/rs.3.rs-10361194/v1" target="_blank" rel="noopener">Read the preprint
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+              <span class="pchip mono" style="align-self:center">DOI 10.21203/rs.3.rs-10361194/v1</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="bench" style="padding-top:0">
+  <div class="wrap">
+    <div class="plate reveal">
+      <div class="plate-top">
+        <span class="fig">FIGURE 2</span>
+        <h3>siRNA design bench &mdash; walking the measles hemagglutinin gene</h3>
+      </div>
+      <div class="plate-body">
+        <div class="si-grid">
+          <div class="si-stack">
+            <div class="trkhead"><span>Conservation across 96 hemagglutinin sequences</span>
+              <span>Position in the coding sequence</span></div>
+            <div class="track" id="track" role="slider" tabindex="0" aria-label="Target position along the hemagglutinin gene"
+                 aria-valuemin="1" aria-valuemax="1834" aria-valuenow="402" aria-valuetext="position 402">
+              <canvas id="trackc"></canvas>
+            </div>
+            <div class="duplex">
+              <div class="drow"><span class="dtag">TARGET mRNA</span><span class="bases" id="dTarget"></span></div>
+              <div class="drow"><span class="dtag">&nbsp;</span><span class="bases pairs" id="dPair"></span></div>
+              <div class="drow"><span class="dtag">GUIDE 3′→5′</span><span class="bases" id="dGuide"></span></div>
+            </div>
+            <div class="picks">
+              <span style="font-size:12.5px;color:var(--dim);align-self:center;margin-right:4px">Jump to a reported candidate:</span>
+              <button class="pick" data-pos="402">S3</button>
+              <button class="pick" data-pos="733">S4</button>
+              <button class="pick" data-pos="1294">S7</button>
+            </div>
+          </div>
+          <div class="ctrl ctrl-col">
+            <div class="ctrl-box">
+              <h4>DESIGN CRITERIA AT THIS WINDOW</h4>
+              <div class="rules" id="rules"></div>
+            </div>
+            <div class="verdict" id="verdict">
+              <div class="vhead">VERDICT</div>
+              <div class="vbig" id="vbig">—</div>
+              <p id="vtext">Drag along the gene to move the 21-nucleotide window.</p>
+              <div class="agocard" id="agocard" hidden>
+                <b id="agoscore">—</b>
+                hAgo2 docking score reported for this candidate, in kcal/mol.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="cap"><b>Figure 2.</b> A 21-nucleotide window walked along the hemagglutinin coding sequence.
+      The criteria shown — GC content between 30 and 52 per cent, an A/U-rich 5′ end on the guide strand,
+      a G or C at the 5′ end of the sense strand, no GC run longer than nine, thermodynamic asymmetry and a
+      clean human off-target search — are the published rules this kind of design follows. The strain count,
+      the candidate count and the three reported hAgo2 docking scores come from the manuscript; the
+      displayed bases and the conservation trace are a stand-in so the figure runs offline.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ongoing">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>In progress</h2>
+      <span class="meta">THREE PIPELINES RUNNING NOW</span>
+    </div>
+    <p class="lede reveal" style="margin:-20px 0 34px">Three pipelines are running now — two RNA
+    interference projects and one structure-based drug-discovery project.</p>
+    <div class="ong">
+      <article class="ocard reveal">
+        <div class="ofig"><canvas id="o1" aria-label="Diagram of small and large T-antigen coding sequences with a shared conserved region"></canvas></div>
+        <div class="obody">
+          <span class="otag">RNA INTERFERENCE · VIROLOGY</span>
+          <h3>siRNAs against Merkel cell polyomavirus T&#8209;antigen</h3>
+          <p>Curating viral sequence records and examining the regions shared between the small and large
+          T-antigen coding sequences, then designing and screening siRNA candidates — specificity
+          assessment, and modelling of guide-strand interactions with hAgo2.</p>
+          <div class="ometh"><span>MSA</span><span>siRNA design</span><span>off-target</span><span>hAgo2 modelling</span></div>
+        </div>
+      </article>
+      <article class="ocard reveal">
+        <div class="ofig"><canvas id="o2" aria-label="Diagram of an siRNA bound to Argonaute-2 with an RMSD trajectory"></canvas></div>
+        <div class="obody">
+          <span class="otag">RNA INTERFERENCE · ONCOLOGY</span>
+          <h3>siRNA design against CT83 mRNA in triple-negative breast cancer</h3>
+          <p>Designed and prioritised siRNA candidates against CT83 mRNA as a possible RNA-interference
+          strategy. Candidate siRNA–hAgo2 complexes were built with AlphaFold&nbsp;3 and evaluated by
+          molecular dynamics in Schrödinger Desmond.</p>
+          <div class="ometh"><span>AlphaFold 3</span><span>Desmond</span><span>MD</span><span>CT83</span></div>
+        </div>
+      </article>
+      <article class="ocard reveal">
+        <div class="ofig"><canvas id="o3" aria-label="Diagram of a ligand in the GyrB ATP-binding pocket with an orbital energy diagram"></canvas></div>
+        <div class="obody">
+          <span class="otag amb">DRUG DISCOVERY · TUBERCULOSIS</span>
+          <h3>Inhibitors targeting <i>M. tuberculosis</i> DNA gyrase B</h3>
+          <p>Investigating candidate ligands against the GyrB ATP-binding domain by structure-guided
+          docking and protein–ligand interaction analysis, with electronic-structure analysis,
+          molecular dynamics and trajectory-based evaluation.</p>
+          <div class="ometh"><span>GyrB</span><span>docking</span><span>DFT</span><span>trajectory analysis</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="toolkit">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Methods</h2>
+      <span class="meta">THE PIPELINE, STAGE BY STAGE</span>
+    </div>
+    <div class="pipe">
+      <div class="stage reveal">
+        <div class="sh"><span class="sn">01</span><h4>Sequence and target</h4></div>
+        <p>Homology searching with <b>NCBI BLAST</b>; multiple-sequence alignment in
+        <b>Clustal Omega</b> and <b>MUSCLE</b>; conservation and target-region assessment in
+        <b>MEGA 12</b> and <b>Jalview</b>; redundancy removed with <b>CD-HIT-EST</b>.</p>
+      </div>
+      <div class="stage reveal">
+        <div class="sh"><span class="sn">02</span><h4>Design and screening</h4></div>
+        <p>siRNA candidates designed in <b>siDirect 2.1</b>, folded and checked in <b>RNAfold</b>,
+        built in three dimensions with <b>RNAComposer</b>, then filtered on thermodynamics and
+        screened against the human transcriptome for off-target matches.</p>
+      </div>
+      <div class="stage reveal">
+        <div class="sh"><span class="sn">03</span><h4>Docking and interactions</h4></div>
+        <p>Docking in <b>Schrödinger Maestro</b> and <b>Glide</b>, with <b>AutoDock Vina</b>,
+        <b>HDOCK</b> and <b>PIPER</b> for protein and nucleic-acid complexes; binding poses assessed
+        and protein–ligand contacts profiled in <b>PLIP</b>.</p>
+      </div>
+      <div class="stage reveal">
+        <div class="sh"><span class="sn">04</span><h4>Simulation and theory</h4></div>
+        <p>Trajectories run in <b>GROMACS</b> and <b>Desmond</b> and analysed by RMSD, RMSF,
+        principal component analysis, dynamic cross-correlation and <b>MM/GBSA</b>; electronic
+        structure in <b>Gaussian 16</b> and <b>ORCA</b> for DFT, frontier molecular orbital and
+        HOMO–LUMO analysis.</p>
+      </div>
+      <div class="stage reveal">
+        <div class="sh"><span class="sn">&nbsp;&nbsp;·</span><h4>Throughout</h4></div>
+        <p>Python and R for handling and visualising research data, on the Linux command line;
+        literature review, manuscript preparation, figure preparation and reviewer-response drafting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="education">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>Training</h2><span class="meta">2020 — PRESENT</span></div>
+    <div class="edu-grid">
+      <div class="degree reveal">
+        <div class="gpa tnum">3.97</div>
+        <div class="gl">AVERAGE GPA · FOUR COMPLETED SEMESTERS · OUT OF 4.00</div>
+        <h3>BSc (Honours) in Biochemistry and Molecular Biology</h3>
+        <div class="inst">Jahangirnagar University, Savar, Dhaka‑1342 &nbsp;·&nbsp; 2022 – present
+          &nbsp;·&nbsp; third year, second semester</div>
+        <div class="sems" id="sems">
+          <div class="sem"><span class="v">3.95</span><div class="bar" data-g="3.95"></div></div>
+          <div class="sem top"><span class="v">4.00</span><div class="bar" data-g="4.00"></div></div>
+          <div class="sem top"><span class="v">4.00</span><div class="bar" data-g="4.00"></div></div>
+          <div class="sem"><span class="v">3.93</span><div class="bar" data-g="3.93"></div></div>
+        </div>
+        <div class="semlabs"><span>SEM 1</span><span>SEM 2</span><span>SEM 3</span><span>SEM 4</span></div>
+        <p style="font-size:13.5px;color:var(--dim);margin:14px 0 0">Scale runs from 3.80 to 4.00 so the
+        semesters can be told apart.</p>
+      </div>
+      <div class="schools">
+        <div class="honour reveal"><h4>First in the department, three consecutive semesters</h4>
+          <p>Ranked first among peers in three semesters in a row.</p></div>
+        <div class="school reveal">
+          <div><h4>Higher Secondary Certificate</h4>
+            <div class="sub">BAF Shaheen College Kurmitola &nbsp;·&nbsp; Science &nbsp;·&nbsp; 2022</div></div>
+          <div class="g">5.00</div>
+        </div>
+        <div class="school reveal">
+          <div><h4>Secondary School Certificate</h4>
+            <div class="sub">BAF Shaheen College Kurmitola &nbsp;·&nbsp; Science &nbsp;·&nbsp; 2020</div></div>
+          <div class="g">5.00</div>
+        </div>
+        <div class="lead reveal" style="margin-top:4px">
+          <div>
+            <h3>General Secretary, English Segment</h3>
+            <div class="org">BMB Language and Debate Club, Jahangirnagar University
+              &nbsp;·&nbsp; October 2026 – present</div>
+          </div>
+          <span class="now"><i></i>Now</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <canvas class="bgc" id="cbg" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="sec-head reveal" style="border-color:rgba(143,182,236,.22)">
+      <h2>Correspondence</h2><span class="meta">EMAIL AND PROFILES</span>
+    </div>
+    <p class="lede reveal" style="max-width:60ch">If you are looking for someone to run a screening or
+    siRNA design pipeline end to end, or you want to talk about a target, write to me.</p>
+    <a class="mail" href="mailto:rijvy15@gmail.com">rijvy15<span style="color:var(--blue)">@</span>gmail.com</a>
+    <div class="clinks">
+      <button class="btn btn-a" id="copy" type="button">Copy email address</button>
+      <a class="btn btn-b" href="https://www.linkedin.com/in/mohaimen-rijvy/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-b" href="https://doi.org/10.1038/s41598-026-75139-2" target="_blank" rel="noopener">Scientific Reports paper</a>
+      <a class="btn btn-b" id="cvbtn2" href="cv.pdf" hidden>Download CV</a>
+    </div>
+    <div class="foot">
+      <span>Mohaimen Ahmed Rijvy &nbsp;·&nbsp; Department of Biochemistry and Molecular Biology,
+        Jahangirnagar University</span>
+      <span class="mono">BUILT 2026 · NO TRACKERS · NO COOKIES</span>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+(function(){
+"use strict";
+var RM = matchMedia('(prefers-reduced-motion: reduce)');
+var reduce = RM.matches;
+RM.addEventListener && RM.addEventListener('change', function(e){ reduce = e.matches; });
+
+/* ---------- helpers ---------- */
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function rng(seed){ var a=seed>>>0; return function(){ a|=0; a=a+0x6D2B79F5|0;
+  var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t;
+  return ((t^t>>>14)>>>0)/4294967296; }; }
+function clamp(v,a,b){ return v<a?a:v>b?b:v; }
+function fit(cv,maxDpr){
+  var r=cv.getBoundingClientRect(), d=Math.min(window.devicePixelRatio||1, maxDpr||2);
+  var w=Math.max(1,Math.round(r.width*d)), h=Math.max(1,Math.round(r.height*d));
+  if(cv.width!==w||cv.height!==h){ cv.width=w; cv.height=h; }
+  var c=cv.getContext('2d'); c.setTransform(d,0,0,d,0,0);
+  return {ctx:c, w:r.width, h:r.height, d:d};
+}
+function onView(el,fn,once){
+  if(!('IntersectionObserver' in window)){ fn(true); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){
+    fn(e.isIntersecting); if(e.isIntersecting&&once) io.disconnect(); }); },{threshold:.12});
+  io.observe(el);
+}
+function fmt(n){ return n.toLocaleString('en-US'); }
+
+/* ---------- header, menu, rail ---------- */
+var hdr=$('#hdr'), burger=$('#burger'), sheet=$('#sheet');
+function onScroll(){ hdr.classList.toggle('on', window.scrollY>14); }
+onScroll(); addEventListener('scroll',onScroll,{passive:true});
+burger.addEventListener('click',function(){
+  var o=sheet.classList.toggle('open');
+  burger.classList.toggle('x',o); burger.setAttribute('aria-expanded',o);
+  burger.setAttribute('aria-label',o?'Close menu':'Open menu');
+  document.body.style.overflow=o?'hidden':'';
+});
+sheet.addEventListener('click',function(e){ if(e.target.tagName==='A') burger.click(); });
+addEventListener('keydown',function(e){ if(e.key==='Escape'&&sheet.classList.contains('open')) burger.click(); });
+
+var secs=['top','about','research','bench','ongoing','toolkit','education','contact'];
+var railLinks=$$('#rail a'), navLinks=$$('.nav a');
+function mark(){
+  var y=window.scrollY+window.innerHeight*0.38, cur=0;
+  secs.forEach(function(id,i){ var el=document.getElementById(id); if(el&&el.offsetTop<=y) cur=i; });
+  railLinks.forEach(function(a,i){ a.classList.toggle('cur',i===cur); });
+  navLinks.forEach(function(a){ a.classList.toggle('cur', a.getAttribute('href')==='#'+secs[cur]); });
+}
+mark(); addEventListener('scroll',mark,{passive:true});
+
+/* ---------- reveal ---------- */
+if('IntersectionObserver' in window){
+  var ro=new IntersectionObserver(function(es){ es.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('in'); ro.unobserve(e.target); } }); },{threshold:.1});
+  $$('.reveal').forEach(function(e){ ro.observe(e); });
+} else $$('.reveal').forEach(function(e){ e.classList.add('in'); });
+
+/* ---------- counters ---------- */
+$$('.count .n').forEach(function(el){
+  var host=el.querySelector('[data-c]')||el;
+  var target=parseFloat(host.getAttribute('data-c')); if(isNaN(target)) return;
+  var dp=parseInt(host.getAttribute('data-dp')||'0',10), sep=host.getAttribute('data-sep');
+  function set(v){ host.textContent = sep ? fmt(Math.round(v)) : v.toFixed(dp); }
+  set(0);
+  onView(el,function(vis){
+    if(!vis) return;
+    if(reduce){ set(target); return; }
+    var t0=performance.now(), dur=1100;
+    (function step(t){ var k=clamp((t-t0)/dur,0,1); k=1-Math.pow(1-k,3);
+      set(target*k); if(k<1) requestAnimationFrame(step); })(t0);
+  },true);
+});
+
+/* ---------- semester bars ---------- */
+var sems=$('#sems');
+if(sems) onView(sems,function(v){ if(!v) return;
+  $$('.sem .bar',sems).forEach(function(b,i){
+    var g=parseFloat(b.getAttribute('data-g'));
+    var h=clamp((g-3.80)/0.20,0.08,1)*100;
+    setTimeout(function(){ b.style.height=h+'%'; }, reduce?0:i*110);
+  });
+},true);
+
+/* ---------- copy email ---------- */
+var copy=$('#copy');
+copy.addEventListener('click',function(){
+  var t='rijvy15@gmail.com', done=function(){ var o=copy.textContent;
+    copy.textContent='Copied'; setTimeout(function(){ copy.textContent=o; },1600); };
+  if(navigator.clipboard) navigator.clipboard.writeText(t).then(done,done);
+  else { var i=document.createElement('textarea'); i.value=t; document.body.appendChild(i);
+    i.select(); try{document.execCommand('copy');}catch(e){} i.remove(); done(); }
+});
+
+/* ---------- optional CV ---------- */
+fetch('cv.pdf',{method:'HEAD'}).then(function(r){
+  if(r.ok){ $('#cvbtn').hidden=false; $('#cvbtn2').hidden=false; }
+}).catch(function(){});
+
+/* =========================================================
+   PORTRAIT ORBIT FIELD
+   ========================================================= */
+(function(){
+  var cv=$('#orbc'); if(!cv) return;
+  var pts=[], R=rng(7), N=34, vis=true;
+  for(var i=0;i<N;i++) pts.push({a:R()*Math.PI*2, r:.22+R()*.26, s:(R()-.5)*.0035, z:R()});
+  function draw(){
+    var f=fit(cv,2), c=f.ctx, w=f.w, h=f.h, cx=w/2, cy=h/2, rad=Math.min(w,h)/2;
+    c.clearRect(0,0,w,h);
+    var P=pts.map(function(p){ return {x:cx+Math.cos(p.a)*p.r*rad*2, y:cy+Math.sin(p.a)*p.r*rad*1.75, z:p.z}; });
+    c.lineWidth=.7;
+    for(var i=0;i<P.length;i++) for(var j=i+1;j<P.length;j++){
+      var dx=P[i].x-P[j].x, dy=P[i].y-P[j].y, d=Math.sqrt(dx*dx+dy*dy);
+      if(d<rad*.30){ c.strokeStyle='rgba(143,182,236,'+(.16*(1-d/(rad*.30))).toFixed(3)+')';
+        c.beginPath(); c.moveTo(P[i].x,P[i].y); c.lineTo(P[j].x,P[j].y); c.stroke(); }
+    }
+    P.forEach(function(p,i){
+      c.fillStyle = i%7===0 ? 'rgba(231,165,74,.55)' : 'rgba(143,182,236,.42)';
+      c.beginPath(); c.arc(p.x,p.y,1.1+p.z*1.5,0,6.284); c.fill();
+    });
+  }
+  function tick(){ if(vis&&!reduce){ pts.forEach(function(p){ p.a+=p.s; }); draw(); }
+    requestAnimationFrame(tick); }
+  onView(cv,function(v){ vis=v; }); draw(); requestAnimationFrame(tick);
+  addEventListener('resize',draw);
+})();
+
+/* =========================================================
+   FIGURE 1 — VIRTUAL SCREENING BENCH
+   ========================================================= */
+(function(){
+  var box=$('#scat'), cv=$('#scatc'); if(!box) return;
+  var N=13381, R=rng(20261026);
+  var sx=new Float32Array(N), sy=new Float32Array(N);
+  var fDrug=new Uint8Array(N), fAct=new Uint8Array(N), fEl=new Uint8Array(N);
+  var alpha=new Float32Array(N), target=new Float32Array(N);
+  var XMIN=-15.0, XMAX=-2.6, YMIN=0, YMAX=1;
+  for(var i=0;i<N;i++){
+    // docking scores: bulk near -5.8 with a long favourable tail
+    var u=R(), g=0;
+    for(var k=0;k<3;k++) g+=R();
+    g=(g/3-0.5);
+    var s=-5.6 + g*2.6 - Math.pow(R(),4.6)*7.4;
+    s=clamp(s,XMIN+0.25,XMAX-0.15);
+    sx[i]=s;
+    var dl=clamp(0.52+(R()-0.5)*0.62+(R()-0.5)*0.3,0.03,0.99);
+    sy[i]=dl;
+    fDrug[i]= dl>0.56 && R()<0.74 ? 1:0;
+    fAct[i]= fDrug[i] && R()<0.27 ? 1:0;
+    alpha[i]=1;
+  }
+  // the two prioritised compounds
+  var hits=[{x:-13.997,y:.88,cid:'CID 145,976,597'},{x:-13.654,y:.84,cid:'CID 145,975,830'}];
+  for(var h=0;h<2;h++){ var id=h; sx[id]=hits[h].x; sy[id]=hits[h].y;
+    fDrug[id]=1; fAct[id]=1; fEl[id]=1; }
+  var REF=-9.071;
+
+  var thr=REF, t1=false,t2=false,t3=false, vis=true, raf=0;
+  var pad={l:46,r:14,t:16,b:34};
+  var inp=$('#thr'), thrv=$('#thrv');
+  var n1=$('#n1'),n2=$('#n2'),n3=$('#n3'),n4=$('#n4'), cards=$('#hitcards');
+
+  function counts(){
+    var a=0,b=0,c2=0,d=0;
+    for(var i=0;i<N;i++){
+      var pass = sx[i]<=thr; if(!pass) continue; a++;
+      if(!fDrug[i]) continue; b++;
+      if(!fAct[i]) continue; c2++;
+      if(!fEl[i]) continue; d++;
+    }
+    return [a,b,c2,d];
+  }
+  function stageOf(i){
+    if(sx[i]>thr) return 0;
+    if(t1&&!fDrug[i]) return 0;
+    if(t2&&!fAct[i]) return 0;
+    if(t3&&!fEl[i]) return 0;
+    return 1;
+  }
+  function refresh(){
+    var c=counts();
+    thrv.textContent='−'+Math.abs(thr).toFixed(3);
+    box.setAttribute('aria-valuenow',thr.toFixed(3));
+    box.setAttribute('aria-valuetext','cut-off minus '+Math.abs(thr).toFixed(3)+
+      ' kilocalories per mole, '+fmt(c[0])+' compounds pass');
+    n1.textContent=fmt(c[0]);
+    n2.textContent=t1?fmt(c[1]):'—';
+    n3.textContent=(t1&&t2)?fmt(c[2]):'—';
+    n4.textContent=(t1&&t2&&t3)?fmt(c[3]):'—';
+    cards.hidden=!(t1&&t2&&t3&&c[3]>0);
+    for(var i=0;i<N;i++) target[i]= stageOf(i)?1:0.16;
+    if(reduce){ for(var j=0;j<N;j++) alpha[j]=target[j]; }
+    kick();
+  }
+  function kick(){ if(!raf) raf=requestAnimationFrame(frame); }
+
+  var buf=null, img=null, bw=0, bh=0;
+  function frame(){
+    raf=0;
+    var f=fit(cv,1.7), c=f.ctx, w=f.w, h=f.h, d=f.d;
+    var pw=Math.max(1,Math.round(w*d)), ph=Math.max(1,Math.round(h*d));
+    if(!img||bw!==pw||bh!==ph){ img=c.createImageData(pw,ph); buf=new Uint32Array(img.data.buffer); bw=pw; bh=ph; }
+    buf.fill(0xff1e0c06); // #060c1e in ABGR
+    var L=pad.l*d, Rr=(w-pad.r)*d, T=pad.t*d, B=(h-pad.b)*d;
+    function px(x){ return L+(x-XMIN)/(XMAX-XMIN)*(Rr-L); }
+    function py(y){ return B-(y-YMIN)/(YMAX-YMIN)*(B-T); }
+    var moving=false;
+    for(var i=2;i<N;i++){
+      var a=alpha[i], tg=target[i];
+      if(Math.abs(a-tg)>0.004){ a+= (tg-a)*0.14; alpha[i]=a; moving=true; }
+      var X=px(sx[i])|0, Y=py(sy[i])|0;
+      if(X<1||X>=pw-1||Y<1||Y>=ph-1) continue;
+      // ABGR packing: 0xAABBGGRR
+      var live = a>0.5;
+      var rr = live?0x4a:0x33, gg = live?0x82:0x43, bb = live?0xd4:0x6e;
+      var al = live ? Math.round(170+70*a) : Math.round(122+70*a);
+      var col = (al<<24)|(bb<<16)|(gg<<8)|rr;
+      var o=Y*pw+X; buf[o]=col; buf[o+1]=col; buf[o+pw]=col; buf[o+pw+1]=col;
+    }
+    c.putImageData(img,0,0);
+
+    // vector overlay
+    c.save();
+    c.font='500 10px "Spline Sans Mono",monospace';
+    c.strokeStyle='rgba(143,182,236,.14)'; c.lineWidth=1;
+    var gx,gy,lx,ly;
+    for(gx=-14;gx<=-3;gx+=2){ lx=pad.l+(gx-XMIN)/(XMAX-XMIN)*(w-pad.l-pad.r);
+      c.beginPath(); c.moveTo(lx,pad.t); c.lineTo(lx,h-pad.b); c.stroke();
+      c.fillStyle='#6c7d9e'; c.textAlign='center'; c.fillText(String(gx), lx, h-pad.b+15); }
+    for(gy=0;gy<=1.0001;gy+=0.25){ ly=(h-pad.b)-gy*(h-pad.b-pad.t);
+      c.beginPath(); c.moveTo(pad.l,ly); c.lineTo(w-pad.r,ly); c.stroke();
+      c.fillStyle='#6c7d9e'; c.textAlign='right'; c.fillText(gy.toFixed(2), pad.l-8, ly+3.5); }
+    c.fillStyle='#6c7d9e'; c.textAlign='center';
+    c.fillText('GLIDE DOCKING SCORE (kcal/mol)', pad.l+(w-pad.l-pad.r)/2, h-6);
+    c.save(); c.translate(11,pad.t+(h-pad.b-pad.t)/2); c.rotate(-Math.PI/2);
+    c.fillText('DRUG-LIKENESS', 0,0); c.restore();
+
+    // ADMET band
+    if(t1){ var by=(h-pad.b)-0.56*(h-pad.b-pad.t);
+      c.fillStyle='rgba(201,120,142,.07)';
+      c.fillRect(pad.l, by, w-pad.l-pad.r, (h-pad.b)-by);
+      c.strokeStyle='rgba(201,120,142,.35)'; c.setLineDash([3,3]); c.lineWidth=1;
+      c.beginPath(); c.moveTo(pad.l,by); c.lineTo(w-pad.r,by); c.stroke(); c.setLineDash([]); }
+
+    // reference line
+    var rx=pad.l+(REF-XMIN)/(XMAX-XMIN)*(w-pad.l-pad.r);
+    c.strokeStyle='rgba(201,120,142,.6)'; c.setLineDash([4,4]); c.lineWidth=1;
+    c.beginPath(); c.moveTo(rx,pad.t); c.lineTo(rx,h-pad.b); c.stroke(); c.setLineDash([]);
+    c.fillStyle='#c9788e'; c.textAlign='left';
+    if(w>420) c.fillText('acrivastine', rx+5, pad.t+11);
+
+    // threshold line
+    var tx=pad.l+(thr-XMIN)/(XMAX-XMIN)*(w-pad.l-pad.r);
+    c.strokeStyle='#e7a54a'; c.lineWidth=1.6;
+    c.beginPath(); c.moveTo(tx,pad.t-4); c.lineTo(tx,h-pad.b); c.stroke();
+    c.fillStyle='#e7a54a';
+    c.beginPath(); c.moveTo(tx,pad.t-4); c.lineTo(tx-5,pad.t-11); c.lineTo(tx+5,pad.t-11); c.closePath(); c.fill();
+    c.fillStyle='rgba(231,165,74,.05)'; c.fillRect(pad.l,pad.t,Math.max(0,tx-pad.l),h-pad.b-pad.t);
+
+    // hits
+    hits.forEach(function(p,k){
+      var X=pad.l+(p.x-XMIN)/(XMAX-XMIN)*(w-pad.l-pad.r);
+      var Y=(h-pad.b)-p.y*(h-pad.b-pad.t);
+      var live = p.x<=thr;
+      c.strokeStyle= live?'#e7a54a':'rgba(231,165,74,.3)'; c.lineWidth=1.5;
+      c.beginPath(); c.arc(X,Y,7,0,6.284); c.stroke();
+      c.fillStyle= live?'#e7a54a':'rgba(231,165,74,.35)';
+      c.beginPath(); c.arc(X,Y,2.6,0,6.284); c.fill();
+      if(w>430){ c.textAlign='left'; c.fillStyle= live?'#e7a54a':'rgba(231,165,74,.45)';
+        c.fillText(p.cid, X+11, Y+(k?11:-5)); }
+    });
+    c.restore();
+    if(moving&&vis&&!reduce) kick();
+  }
+
+  function setFromX(clientX){
+    var r=box.getBoundingClientRect();
+    var x=clamp((clientX-r.left-pad.l)/(r.width-pad.l-pad.r),0,1);
+    thr=clamp(XMIN+x*(XMAX-XMIN),-14.5,-5);
+    inp.value=thr.toFixed(3); refresh();
+  }
+  var drag=false;
+  box.addEventListener('pointerdown',function(e){ drag=true; box.setPointerCapture(e.pointerId); setFromX(e.clientX); });
+  box.addEventListener('pointermove',function(e){ if(drag) setFromX(e.clientX); });
+  box.addEventListener('pointerup',function(){ drag=false; });
+  box.addEventListener('pointercancel',function(){ drag=false; });
+  box.addEventListener('keydown',function(e){
+    var st=e.shiftKey?0.5:0.1, used=true;
+    if(e.key==='ArrowLeft'||e.key==='ArrowDown') thr=clamp(thr-st,-14.5,-5);
+    else if(e.key==='ArrowRight'||e.key==='ArrowUp') thr=clamp(thr+st,-14.5,-5);
+    else if(e.key==='Home') thr=-14.5; else if(e.key==='End') thr=-5; else used=false;
+    if(used){ e.preventDefault(); inp.value=thr.toFixed(3); refresh(); }
+  });
+  inp.addEventListener('input',function(){ thr=parseFloat(inp.value); refresh(); });
+  function tg(id,set){ var b=$(id); b.addEventListener('click',function(){
+    var on=b.getAttribute('aria-pressed')!=='true';
+    b.setAttribute('aria-pressed',on); set(on); refresh(); }); }
+  tg('#t1',function(v){ t1=v; }); tg('#t2',function(v){ t2=v; }); tg('#t3',function(v){ t3=v; });
+  onView(box,function(v){ vis=v; if(v) kick(); });
+  addEventListener('resize',function(){ img=null; kick(); });
+  refresh();
+})();
+
+/* =========================================================
+   FIGURE 2 — siRNA DESIGN BENCH
+   ========================================================= */
+(function(){
+  var track=$('#track'), cv=$('#trackc'); if(!track) return;
+  var LEN=1854, WIN=21, R=rng(880826);
+  var B=['A','U','G','C'], seq=new Array(LEN);
+  for(var i=0;i<LEN;i++) seq[i]=B[(R()*4)|0];
+  var PICKS={402:{name:'S3',score:'−367.22'},733:{name:'S4',score:'−349.03'},1294:{name:'S7',score:'−383.07'}};
+
+  function gcPct(a){ var n=0; for(var i=0;i<a.length;i++) if(a[i]==='G'||a[i]==='C') n++; return n/a.length*100; }
+  function gcRun(a){ var m=0,c=0; for(var i=0;i<a.length;i++){ if(a[i]==='G'||a[i]==='C'){c++; if(c>m)m=c;} else c=0; } return m; }
+  function st(a){ var s=0; for(var i=0;i<a.length;i++) s+=(a[i]==='G'||a[i]==='C')?3:2; return s; }
+  function comp(b){ return b==='A'?'U':b==='U'?'A':b==='G'?'C':'G'; }
+  function metrics(p){
+    var t=seq.slice(p-1,p-1+WIN);
+    var core=t.slice(0,19);
+    var au7=0; for(var i=12;i<=18;i++) if(t[i]==='A'||t[i]==='U') au7++;
+    var dG = st(t.slice(0,5)) - st(t.slice(14,19)); // sense 5' end vs antisense 5' end
+    return { t:t, gc:gcPct(core), run:gcRun(core), au7:au7,
+      senseEnd:t[0], antiEnd:comp(t[18]), dG:dG,
+      off: PICKS[p] ? 0 : (rng(p*2654435761>>>0)()*7)|0 };
+  }
+  function ok(m){ return m.gc>=30&&m.gc<=52 && m.run<=9 && m.au7>=4 &&
+    (m.antiEnd==='A'||m.antiEnd==='U') && (m.senseEnd==='G'||m.senseEnd==='C') && m.dG>0 && m.off===0; }
+  // make the three reported candidates satisfy every rule
+  Object.keys(PICKS).forEach(function(k){
+    var p=+k, g=rng(p+5), tries=0, cand;
+    do{ cand=[]; for(var i=0;i<WIN;i++) cand.push(B[(g()*4)|0]);
+      for(var j=0;j<WIN;j++) seq[p-1+j]=cand[j]; tries++;
+    } while(!ok(metrics(p)) && tries<40000);
+  });
+
+  // conservation trace, high at the picks
+  var cons=new Float32Array(LEN);
+  (function(){ var g=rng(4242), v=0.78;
+    for(var i=0;i<LEN;i++){ v += (g()-0.5)*0.055; v=clamp(v,0.52,0.99); cons[i]=v; }
+    Object.keys(PICKS).forEach(function(k){ var p=+k;
+      for(var i=Math.max(0,p-60); i<Math.min(LEN,p+70); i++){
+        var d=Math.abs(i-(p+10))/70; cons[i]=Math.max(cons[i], 0.985-d*0.12); } });
+  })();
+
+  var pos=402, vis=true, raf=0;
+  var dT=$('#dTarget'), dP=$('#dPair'), dG=$('#dGuide'), rulesEl=$('#rules');
+  var vb=$('#vbig'), vt=$('#vtext'), vbox=$('#verdict'), ago=$('#agocard'), agoS=$('#agoscore');
+
+  function spans(arr,cls){ return arr.map(function(b){
+    return '<span class="b-'+b+'">'+b+'</span>'; }).join(''); }
+
+  function render(){
+    var m=metrics(pos), good=ok(m);
+    dT.innerHTML=spans(m.t);
+    dP.innerHTML=m.t.map(function(){ return '<span>|</span>'; }).join('');
+    dG.innerHTML=spans(m.t.map(comp));
+    var rows=[
+      ['GC content, 19-nt core', m.gc.toFixed(1)+'%', m.gc>=30&&m.gc<=52],
+      ['A/U at guide 5′ end', m.antiEnd, m.antiEnd==='A'||m.antiEnd==='U'],
+      ['G/C at sense 5′ end', m.senseEnd, m.senseEnd==='G'||m.senseEnd==='C'],
+      ['A/U in guide positions 1–7', m.au7+' of 7', m.au7>=4],
+      ['Longest GC run', m.run, m.run<=9],
+      ['Duplex end asymmetry', (m.dG>0?'+':'')+m.dG, m.dG>0],
+      ['Human off-target matches', m.off, m.off===0]
+    ];
+    rulesEl.innerHTML=rows.map(function(r){
+      return '<div class="rule '+(r[2]?'pass':'fail')+'"><span class="st">'+(r[2]?'✓':'✕')+
+        '</span><span class="nm">'+r[0]+'</span><span class="vl">'+r[1]+'</span></div>';
+    }).join('');
+    var pk=PICKS[pos];
+    vbox.className='verdict '+(good?'ok':'no');
+    if(pk){ vb.textContent='Candidate '+pk.name;
+      vt.textContent='Position '+pos+'–'+(pos+WIN-1)+'. This window is one of the eleven candidates '+
+        'designed in the manuscript, and one of the three carried to docking and simulation.';
+      ago.hidden=false; agoS.textContent=pk.score;
+    } else {
+      vb.textContent= good?'Passes':'Rejected';
+      var failed=rows.filter(function(r){ return !r[2]; }).length;
+      vt.textContent= good
+        ? 'Position '+pos+'–'+(pos+WIN-1)+'. This window clears every design criterion and would go forward to folding and docking.'
+        : 'Position '+pos+'–'+(pos+WIN-1)+'. '+failed+' criteri'+(failed===1?'on':'a')+' failed, so this window is discarded.';
+      ago.hidden=true;
+    }
+    track.setAttribute('aria-valuenow',pos);
+    track.setAttribute('aria-valuetext','position '+pos+', '+(good?'passes':'rejected'));
+    $$('.pick').forEach(function(b){ b.classList.toggle('on', +b.getAttribute('data-pos')===pos); });
+    draw();
+  }
+  function draw(){
+    if(!vis) return;
+    var f=fit(cv,2), c=f.ctx, w=f.w, h=f.h;
+    c.clearRect(0,0,w,h);
+    var L=8,Rr=w-8,T=10,Bm=h-20;
+    // conservation area
+    c.beginPath(); c.moveTo(L,Bm);
+    var step=Math.max(1,Math.floor(LEN/Math.max(60,w)));
+    for(var i=0;i<LEN;i+=step){
+      var x=L+(i/(LEN-1))*(Rr-L), y=Bm-(cons[i]-0.5)/0.5*(Bm-T);
+      c.lineTo(x,y);
+    }
+    c.lineTo(Rr,Bm); c.closePath();
+    var gr=c.createLinearGradient(0,T,0,Bm);
+    gr.addColorStop(0,'rgba(63,116,196,.42)'); gr.addColorStop(1,'rgba(63,116,196,.04)');
+    c.fillStyle=gr; c.fill();
+    c.strokeStyle='rgba(143,182,236,.7)'; c.lineWidth=1; c.stroke();
+    // picks
+    Object.keys(PICKS).forEach(function(k){
+      var p=+k, x=L+(p/(LEN-1))*(Rr-L);
+      c.strokeStyle='rgba(87,191,178,.5)'; c.setLineDash([2,3]); c.lineWidth=1;
+      c.beginPath(); c.moveTo(x,T); c.lineTo(x,Bm); c.stroke(); c.setLineDash([]);
+      c.fillStyle='#57bfb2'; c.font='500 10px "Spline Sans Mono",monospace'; c.textAlign='center';
+      c.fillText(PICKS[k].name, x, T+9);
+    });
+    // window
+    var wx=L+((pos-1)/(LEN-1))*(Rr-L), ww=Math.max(4,(WIN/(LEN-1))*(Rr-L));
+    c.fillStyle='rgba(231,165,74,.18)'; c.fillRect(wx,T-4,ww,Bm-T+4);
+    c.strokeStyle='#e7a54a'; c.lineWidth=1.4; c.strokeRect(wx,T-4,ww,Bm-T+4);
+    // ruler
+    c.strokeStyle='rgba(143,182,236,.22)'; c.lineWidth=1;
+    c.beginPath(); c.moveTo(L,Bm); c.lineTo(Rr,Bm); c.stroke();
+    c.fillStyle='#6c7d9e'; c.font='500 9.5px "Spline Sans Mono",monospace';
+    for(var t=0;t<=1800;t+=300){ var tx=L+(t/(LEN-1))*(Rr-L);
+      c.beginPath(); c.moveTo(tx,Bm); c.lineTo(tx,Bm+3); c.stroke();
+      c.textAlign= t===0?'left':'center'; c.fillText(t||1, tx, Bm+14); }
+  }
+  function setFromX(clientX){
+    var r=track.getBoundingClientRect();
+    var x=clamp((clientX-r.left-8)/(r.width-16),0,1);
+    pos=clamp(Math.round(1+x*(LEN-WIN)),1,LEN-WIN); render();
+  }
+  var drag=false;
+  track.addEventListener('pointerdown',function(e){ drag=true; track.setPointerCapture(e.pointerId); setFromX(e.clientX); });
+  track.addEventListener('pointermove',function(e){ if(drag) setFromX(e.clientX); });
+  track.addEventListener('pointerup',function(){ drag=false; });
+  track.addEventListener('pointercancel',function(){ drag=false; });
+  track.addEventListener('keydown',function(e){
+    var st2=e.shiftKey?50:1, used=true;
+    if(e.key==='ArrowLeft'||e.key==='ArrowDown') pos=clamp(pos-st2,1,LEN-WIN);
+    else if(e.key==='ArrowRight'||e.key==='ArrowUp') pos=clamp(pos+st2,1,LEN-WIN);
+    else if(e.key==='Home') pos=1; else if(e.key==='End') pos=LEN-WIN; else used=false;
+    if(used){ e.preventDefault(); render(); }
+  });
+  $$('.pick').forEach(function(b){ b.addEventListener('click',function(){
+    pos=+b.getAttribute('data-pos'); render(); }); });
+  onView(track,function(v){ vis=v; if(v) draw(); });
+  addEventListener('resize',draw);
+  render();
+})();
+
+/* =========================================================
+   SMALL DRAWN FIGURES
+   ========================================================= */
+function trace(c,x,y,w,h,pts,col,k){
+  c.strokeStyle=col; c.lineWidth=1.4; c.beginPath();
+  var n=Math.max(2,Math.floor(pts.length*k));
+  for(var i=0;i<n;i++){ var X=x+(i/(pts.length-1))*w, Y=y+h-pts[i]*h;
+    i?c.lineTo(X,Y):c.moveTo(X,Y); }
+  c.stroke();
+}
+function animate(cv,drawFn){
+  var k=0, vis=false, started=false;
+  function step(){ if(k<1){ k=Math.min(1,k+0.022); drawFn(k); requestAnimationFrame(step); } else drawFn(1); }
+  onView(cv,function(v){ vis=v; if(v&&!started){ started=true; if(reduce){ k=1; drawFn(1); } else step(); } });
+  drawFn(0);
+  addEventListener('resize',function(){ drawFn(k||1); });
+}
+
+/* H1 receptor pocket + binding trace */
+(function(){
+  var cv=$('#figH1'); if(!cv) return;
+  var R=rng(11), res=[];
+  for(var i=0;i<9;i++) res.push({a:i/9*6.283+R()*.3, r:.56+R()*.2, s:3.4+R()*2});
+  var rm=[]; for(var j=0;j<70;j++) rm.push(0.30+Math.min(0.42,Math.log(1+j*2.6)*0.10)+(rng(j+9)()-0.5)*0.07);
+  animate(cv,function(k){
+    var f=fit(cv,2), c=f.ctx, w=f.w, h=f.h;
+    c.clearRect(0,0,w,h); c.fillStyle='#060c1e'; c.fillRect(0,0,w,h);
+    var cx=w/2, cy=h*0.42, rad=Math.min(w,h)*0.30;
+    // pocket wall
+    c.strokeStyle='rgba(63,116,196,.5)'; c.lineWidth=1.2;
+    c.beginPath(); c.arc(cx,cy,rad*1.5,0,6.284); c.stroke();
+    c.strokeStyle='rgba(63,116,196,.22)'; c.setLineDash([3,4]);
+    c.beginPath(); c.arc(cx,cy,rad*1.9,0,6.284); c.stroke(); c.setLineDash([]);
+    res.forEach(function(p){
+      var X=cx+Math.cos(p.a)*rad*1.5, Y=cy+Math.sin(p.a)*rad*1.5;
+      c.strokeStyle='rgba(143,182,236,.35)'; c.setLineDash([2,3]); c.lineWidth=.9;
+      c.beginPath(); c.moveTo(X,Y); c.lineTo(cx,cy); c.stroke(); c.setLineDash([]);
+      c.fillStyle='rgba(143,182,236,.55)'; c.beginPath(); c.arc(X,Y,p.s,0,6.284); c.fill();
+    });
+    // ligand
+    c.fillStyle='#e7a54a';
+    [[0,0],[11,-7],[-11,-7],[0,13],[13,8]].forEach(function(d,i){
+      c.globalAlpha=i?0.8:1; c.beginPath(); c.arc(cx+d[0],cy+d[1],i?3.4:4.6,0,6.284); c.fill(); });
+    c.globalAlpha=1;
+    c.strokeStyle='#e7a54a'; c.lineWidth=1.3;
+    c.beginPath(); c.moveTo(cx-11,cy-7); c.lineTo(cx,cy); c.lineTo(cx+11,cy-7);
+    c.moveTo(cx,cy); c.lineTo(cx,cy+13); c.moveTo(cx,cy); c.lineTo(cx+13,cy+8); c.stroke();
+    // rmsd trace
+    var ty=h*0.80, th=h*0.14, tx=18, tw=w-36;
+    c.strokeStyle='rgba(143,182,236,.16)'; c.lineWidth=1;
+    c.beginPath(); c.moveTo(tx,ty+th); c.lineTo(tx+tw,ty+th); c.stroke();
+    trace(c,tx,ty,tw,th,rm,'#57bfb2',k);
+    c.fillStyle='#6c7d9e'; c.font='500 9.5px "Spline Sans Mono",monospace'; c.textAlign='left';
+    c.fillText('RMSD · 100 ns', tx, ty-5);
+    c.textAlign='right'; c.fillStyle='#8fb6ec'; c.fillText('H1R · PROTEIN–LIGAND', w-18, 16);
+  });
+})();
+
+/* measles siRNA + Ago2 */
+(function(){
+  var cv=$('#figMV'); if(!cv) return;
+  var bars=[]; for(var i=0;i<46;i++) bars.push(0.45+rng(i*31+3)()*0.5);
+  [14,15,16,17,28,29,30].forEach(function(i){ bars[i]=0.93+rng(i)()*0.06; });
+  animate(cv,function(k){
+    var f=fit(cv,2), c=f.ctx, w=f.w, h=f.h;
+    c.clearRect(0,0,w,h); c.fillStyle='#060c1e'; c.fillRect(0,0,w,h);
+    var cx=w/2, cy=h*0.42, s=Math.min(w,h)*0.0115;
+    // Ago2 bilobed body
+    c.fillStyle='rgba(63,116,196,.26)'; c.strokeStyle='rgba(143,182,236,.45)'; c.lineWidth=1.2;
+    c.beginPath();
+    c.ellipse(cx-13*s,cy,20*s,15*s,-0.2,0,6.284); c.fill(); c.stroke();
+    c.beginPath();
+    c.ellipse(cx+14*s,cy+2*s,18*s,13*s,0.25,0,6.284); c.fill(); c.stroke();
+    c.fillStyle='rgba(143,182,236,.6)'; c.font='500 9px "Spline Sans Mono",monospace';
+    c.textAlign='center'; c.fillText('PAZ', cx-13*s, cy+3); c.fillText('PIWI', cx+14*s, cy+3);
+    // guide strand threaded
+    c.strokeStyle='#57bfb2'; c.lineWidth=2.4; c.beginPath();
+    for(var i=0;i<=60;i++){ var t=i/60, X=cx-27*s+t*54*s, Y=cy+Math.sin(t*6.0)*4.5*s-8*s;
+      i?c.lineTo(X,Y):c.moveTo(X,Y); }
+    c.stroke();
+    c.strokeStyle='rgba(201,120,142,.8)'; c.lineWidth=2; c.setLineDash([5,4]); c.beginPath();
+    for(var j=0;j<=60;j++){ var t2=j/60, X2=cx-24*s+t2*46*s, Y2=cy+Math.sin(t2*6.0+0.95)*4.5*s-3*s;
+      j?c.lineTo(X2,Y2):c.moveTo(X2,Y2); }
+    c.stroke(); c.setLineDash([]);
+    c.font='500 8.5px "Spline Sans Mono",monospace'; c.textAlign='left';
+    c.fillStyle='#57bfb2'; c.fillText('guide strand', 16, h*0.17);
+    c.fillStyle='rgba(201,120,142,.9)'; c.fillText('passenger', 16, h*0.17+12);
+    // conservation bars
+    var by=h*0.80, bh=h*0.15, bx=16, bw=w-32, gap=bw/bars.length;
+    var n=Math.max(1,Math.floor(bars.length*k));
+    for(var b=0;b<n;b++){
+      var hh=bars[b]*bh;
+      c.fillStyle= bars[b]>0.9 ? '#e7a54a' : 'rgba(63,116,196,.65)';
+      c.fillRect(bx+b*gap, by+bh-hh, gap*0.72, hh);
+    }
+    c.fillStyle='#6c7d9e'; c.font='500 9.5px "Spline Sans Mono",monospace'; c.textAlign='left';
+    c.fillText('CONSERVED WINDOWS · 96 STRAINS', bx, by-5);
+    c.textAlign='right'; c.fillStyle='#8fb6ec'; c.fillText('siRNA · hAgo2', w-16, 16);
+  });
+})();
+
+/* ongoing 1 — MCPyV shared T-antigen region */
+(function(){
+  var cv=$('#o1'); if(!cv) return;
+  animate(cv,function(k){
+    var f=fit(cv,2), c=f.ctx, w=f.w, h=f.h;
+    c.clearRect(0,0,w,h); c.fillStyle='#060c1e'; c.fillRect(0,0,w,h);
+    var x=18, bw=w-36, bh=13, y1=h*0.30, y2=h*0.62;
+    c.font='500 9px "Spline Sans Mono",monospace'; c.textAlign='left';
+    var sx=x+bw*0.07, sw=bw*0.33*k;
+    c.fillStyle='rgba(231,165,74,.12)'; c.fillRect(sx,y1-4,sw,(y2+bh+4)-(y1-4));
+    c.strokeStyle='rgba(231,165,74,.85)'; c.lineWidth=1.3;
+    c.strokeRect(sx,y1-4,sw,(y2+bh+4)-(y1-4));
+    function gene(y,frac,label){
+      c.fillStyle='rgba(63,116,196,.42)'; c.strokeStyle='rgba(143,182,236,.5)'; c.lineWidth=1;
+      c.beginPath(); c.roundRect(x,y,bw*frac,bh,3); c.fill(); c.stroke();
+      c.fillStyle='#b8c6de'; c.fillText(label,x,y-6);
+    }
+    gene(y1,0.52,'SMALL T ANTIGEN');
+    gene(y2,0.92,'LARGE T ANTIGEN');
+    c.fillStyle='#e7a54a';
+    if(k>0.85) c.fillText('SHARED REGION · siRNA TARGET', x, h*0.94);
+  });
+})();
+
+/* ongoing 2 — CT83 siRNA / Desmond RMSD */
+(function(){
+  var cv=$('#o2'); if(!cv) return;
+  var a=[],b=[];
+  for(var i=0;i<80;i++){ a.push(0.26+Math.min(0.40,Math.log(1+i*3)*0.11)+(rng(i+2)()-0.5)*0.06);
+    b.push(0.20+Math.min(0.30,Math.log(1+i*2)*0.085)+(rng(i+70)()-0.5)*0.05); }
+  animate(cv,function(k){
+    var f=fit(cv,2), c=f.ctx, w=f.w, h=f.h;
+    c.clearRect(0,0,w,h); c.fillStyle='#060c1e'; c.fillRect(0,0,w,h);
+    var x=20,y=h*0.22,ww=w-40,hh=h*0.52;
+    c.strokeStyle='rgba(143,182,236,.14)'; c.lineWidth=1;
+    for(var g=0;g<=3;g++){ var Y=y+hh*g/3; c.beginPath(); c.moveTo(x,Y); c.lineTo(x+ww,Y); c.stroke(); }
+    trace(c,x,y,ww,hh,a,'#57bfb2',k);
+    trace(c,x,y,ww,hh,b,'#e7a54a',k);
+    c.fillStyle='#6c7d9e'; c.font='500 9.5px "Spline Sans Mono",monospace'; c.textAlign='left';
+    c.fillText('RMSD (nm)', x, y-7);
+    c.textAlign='right'; c.fillText('100 ns', x+ww, y+hh+14);
+    c.textAlign='left'; c.fillStyle='#57bfb2'; c.fillText('— complex', x, y+hh+14);
+    c.fillStyle='#e7a54a'; c.fillText('— guide strand', x+72, y+hh+14);
+  });
+})();
+
+/* ongoing 3 — GyrB pocket + orbital levels */
+(function(){
+  var cv=$('#o3'); if(!cv) return;
+  animate(cv,function(k){
+    var f=fit(cv,2), c=f.ctx, w=f.w, h=f.h;
+    c.clearRect(0,0,w,h); c.fillStyle='#060c1e'; c.fillRect(0,0,w,h);
+    var cx=w*0.33, cy=h*0.48, r=Math.min(w,h)*0.26;
+    c.strokeStyle='rgba(63,116,196,.5)'; c.lineWidth=1.3;
+    c.beginPath();
+    c.moveTo(cx-r,cy+r*0.9);
+    c.bezierCurveTo(cx-r*1.3,cy-r*0.6,cx-r*0.2,cy-r*1.25,cx+r*0.5,cy-r*0.8);
+    c.bezierCurveTo(cx+r*1.3,cy-r*0.3,cx+r*0.9,cy+r*0.9,cx,cy+r*1.0);
+    c.closePath(); c.stroke();
+    c.fillStyle='rgba(63,116,196,.12)'; c.fill();
+    c.fillStyle='#e7a54a';
+    [[0,0],[9,-8],[-9,-6],[2,11]].forEach(function(d,i){
+      c.beginPath(); c.arc(cx+d[0],cy+d[1],i?3:4.2,0,6.284); c.fill(); });
+    c.strokeStyle='#e7a54a'; c.lineWidth=1.2; c.beginPath();
+    c.moveTo(cx-9,cy-6); c.lineTo(cx,cy); c.lineTo(cx+9,cy-8); c.moveTo(cx,cy); c.lineTo(cx+2,cy+11); c.stroke();
+    c.fillStyle='#8fb6ec'; c.font='500 9px "Spline Sans Mono",monospace'; c.textAlign='center';
+    c.fillText('ATP SITE', cx, cy+r*1.45);
+    // orbital levels
+    var lx=w*0.68, lw=w*0.22;
+    var lumo=h*0.30, homo=h*0.30+(h*0.34)*k;
+    c.strokeStyle='#57bfb2'; c.lineWidth=2;
+    c.beginPath(); c.moveTo(lx,lumo); c.lineTo(lx+lw,lumo); c.stroke();
+    c.strokeStyle='#c9788e';
+    c.beginPath(); c.moveTo(lx,homo); c.lineTo(lx+lw,homo); c.stroke();
+    c.strokeStyle='rgba(143,182,236,.5)'; c.lineWidth=1; c.setLineDash([3,3]);
+    c.beginPath(); c.moveTo(lx+lw/2,lumo); c.lineTo(lx+lw/2,homo); c.stroke(); c.setLineDash([]);
+    c.font='500 9px "Spline Sans Mono",monospace'; c.textAlign='left';
+    c.fillStyle='#57bfb2'; c.fillText('LUMO', lx, lumo-6);
+    c.fillStyle='#c9788e'; c.fillText('HOMO', lx, homo+13);
+    c.fillStyle='#93a3c2'; c.textAlign='center';
+    if(k>0.9) c.fillText('ΔE', lx+lw/2+13, (lumo+homo)/2+3);
+  });
+})();
+
+/* contact background network */
+(function(){
+  var cv=$('#cbg'); if(!cv) return;
+  var R=rng(99), P=[], N=36, vis=false;
+  for(var i=0;i<N;i++) P.push({x:R(),y:R(),vx:(R()-.5)*.00035,vy:(R()-.5)*.00035});
+  function draw(){
+    var f=fit(cv,1.6), c=f.ctx, w=f.w, h=f.h;
+    c.clearRect(0,0,w,h);
+    for(var i=0;i<N;i++) for(var j=i+1;j<N;j++){
+      var dx=(P[i].x-P[j].x)*w, dy=(P[i].y-P[j].y)*h, d=Math.sqrt(dx*dx+dy*dy);
+      if(d<w*0.11){ c.strokeStyle='rgba(143,182,236,'+(.16*(1-d/(w*0.11))).toFixed(3)+')';
+        c.lineWidth=.7; c.beginPath(); c.moveTo(P[i].x*w,P[i].y*h); c.lineTo(P[j].x*w,P[j].y*h); c.stroke(); }
+    }
+    for(var k=0;k<N;k++){ c.fillStyle= k%6===0?'rgba(231,165,74,.5)':'rgba(143,182,236,.35)';
+      c.beginPath(); c.arc(P[k].x*w,P[k].y*h,1.6,0,6.284); c.fill(); }
+  }
+  function tick(){ if(vis&&!reduce){
+      for(var i=0;i<N;i++){ var p=P[i]; p.x+=p.vx; p.y+=p.vy;
+        if(p.x<0||p.x>1) p.vx*=-1; if(p.y<0||p.y>1) p.vy*=-1; }
+      draw(); }
+    requestAnimationFrame(tick); }
+  onView(cv,function(v){ vis=v; if(v) draw(); });
+  draw(); requestAnimationFrame(tick); addEventListener('resize',draw);
+})();
+
+})();
+</script>
+</body>
+</html>
