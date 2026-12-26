@@ -1,6 +1,6 @@
-# Mohaimen Ahmed Rijvy — portfolio
+# Mohaimen Ahmed Rijvy: portfolio
 
-Personal research portfolio. One page, no build step, no dependencies, no trackers.
+Personal research portfolio. One page, no build step, no trackers.
 
 **Live site:** https://rijvy15-stack.github.io
 
@@ -8,36 +8,23 @@ Personal research portfolio. One page, no build step, no dependencies, no tracke
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The whole site — HTML, CSS and JavaScript in one file. Fonts load from Google Fonts. |
-| `portrait.webp` | Cut-out portrait used in the hero. |
-| `og.jpg` | 1200 × 630 link-preview card (what shows when the link is shared). |
+| `index.html` | The whole site in one file, with the fonts and portrait built in. |
+| `og.jpg` | 1200 x 630 preview image, shown when the link is shared. |
+| `portrait.webp` | Portrait from the first version. The current page does not use it. |
 
 ## How to change something
 
-1. Open this repository on GitHub and click **Add file → Upload files**.
-2. Drag in the new `index.html` (or a new photo).
+1. Open this repository on GitHub and click **Add file > Upload files**.
+2. Drag in the new `index.html`.
 3. Write a short message and click **Commit changes**.
-4. Wait 1–10 minutes, then hard-refresh the site (Ctrl + F5 / Cmd + Shift + R).
+4. Wait 1 to 10 minutes, then refresh the site with Ctrl + F5 (Cmd + Shift + R on a Mac).
 
-## Two optional files
+## Adding a CV
 
-Drop either of these next to `index.html` and the site picks them up on its own:
-
-- **`cv.pdf`** — a "Download CV" button appears in the hero and in the contact section.
-- Replacing **`portrait.webp`** with a new cut-out swaps the hero photo (keep the same name).
-
-## What is on the page
-
-- **Figure 1 — virtual screening bench.** An interactive version of the screening funnel from the
-  *Scientific Reports* paper: drag the docking cut-off, switch the downstream filters on, and watch
-  13,381 compounds narrow to the two prioritised hits.
-- **Figure 2 — siRNA design bench.** A 21-nucleotide window walked along the measles hemagglutinin
-  coding sequence, scored live against the design criteria, with the three reported candidates marked.
-
-Both figures state in their captions which numbers come from the papers and which parts are modelled
-so the page runs offline.
+Upload a file named `cv.pdf` and a "Download my CV" button appears in the contact section.
 
 ## Notes
 
-- Works from 360 px phones to wide desktops; keyboard-navigable; respects *reduce motion*.
-- Hosted free on GitHub Pages from the `main` branch, root folder.
+- The 3D and scrolling use three.js, GSAP and Lenis, loaded from jsDelivr. Without them the text still reads normally.
+- The compound cloud, receptor and sequence letters are illustrations. The numbers come from the two papers.
+- Hosted on GitHub Pages from the `main` branch, root folder.
